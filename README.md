@@ -29,14 +29,17 @@ python-linebot/
 ## Set up
 ### Installation
 1. Create virtual environment (make sure you are using python3.12)
-   ```bash
-  python -m venv [your_venv_name]
+   ```
+   python -m venv [your_venv_name]
    ```
 2. Install dependencies
-  ```bash
-  source [your_venv_name]/bin/activate
-  pip install -r requirements.txt
-  ```
+   ```
+   source [your_venv_name]/bin/activate
+   ```
+   
+   ```
+   pip install -r requirements.txt
+   ```
 
 ### Run the application
 1. Start FastAPI server
