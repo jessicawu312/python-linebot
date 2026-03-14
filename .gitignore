@@ -1,0 +1,45 @@
+# Byte-code files
+*.pyc
+__pycache__/
+
+# Distributions and packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+PKG-INFO
+
+# Environments
+.venv
+venv
+env/
+
+# Editors/IDEs
+.vscode/        # VS Code
+.idea/          # PyCharm/IntelliJ
+*.swp           # Vim
+*.swo           # Vim
+
+# OS generated files
+.DS_Store       # macOS
+.Trash-*        # Linux
+
+# Testing and debugging
+.coverage
+.tox/
+
+#
+linebot_venv
