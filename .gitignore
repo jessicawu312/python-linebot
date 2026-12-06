@@ -43,3 +43,4 @@ env/
 
 #
 linebot_venv
+utils/config.json
