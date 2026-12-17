@@ -1,0 +1,63 @@
+name: CI and CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  ci:
+    name: CI (Lint & Test)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 檢出程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 安裝依賴與檢查工具
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest ruff
+
+      - name: 程式碼品質檢查 (Ruff)
+        run: ruff check .
+
+      - name: 執行單元測試 (Pytest)
+        env:
+          PYTHONPATH: .
+          # 提供測試用的假值，避免 CI 誤打真實 LINE API
+          LINE_CHANNEL_ACCESS_TOKEN: "test-token"
+          LINE_CHANNEL_SECRET: "test-secret"
+        run: pytest
+
+  cd:
+    name: CD (Verify & Ready)
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 檢出程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: 安裝正式依賴
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 驗證所有 Python 檔案語法
+        run: python -m compileall -q .

@@ -1,5 +1,3 @@
-from typing import Optional
-
 import pycountry
 import requests
 
@@ -25,7 +23,7 @@ def get_weather_forecast(lat: str, lon: str):
         return None
 
 # get a city's latitude and longitude
-def get_location_geo(country: str, city: str) -> Optional[tuple[float, float]]:
+def get_location_geo(country: str, city: str) -> tuple[float, float] | None:
     url = "https://geocoding-api.open-meteo.com/v1/search"
     params = {
         "name": city,
