@@ -2,8 +2,8 @@ name: Scheduled Weather Push
 
 on:
   schedule:
-    # 台灣時間 (UTC+8) 每天晚上 22:00
-    - cron: "0 14 * * *"
+    # 台灣時間 (UTC+8) 每天晚上 19:23 (避開尖峰時段)
+    - cron: "23 11 * * *"
   workflow_dispatch:
 
 jobs:
